@@ -1,0 +1,245 @@
+---
+import ContactCTA from '../components/ContactCTA.astro';
+import Hero from '../components/Hero.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Curriculum Vitae | Your Name" description="My resume and career path">
+	<div class="stack gap-20">
+		<main class="wrapper cv">
+			<Hero
+				title="Curriculum Vitae"
+				tagline="My Education & Professional Experience"
+			>
+			</Hero>
+
+			<section>
+				<h2 class="section-title">Education</h2>
+				<div class="content">
+					<div class="timeline-item">
+						<h3>HTL St. Johann im Pongau</h3>
+						<p class="date">2020 - Present</p>
+						<p>Field: Computer Science (Software Engineering)</p>
+						<ul>
+							<li>Focus on Software Development</li>
+							<li>Programming: C, C#, Java, Python, Web Development</li>
+							<li>Web Technologies: HTML, CSS, JavaScript</li>
+							<li>Project Management & Teamwork</li>
+						</ul>
+					</div>
+
+					<div class="timeline-item">
+						<h3>BORG St. Johann im Pongau</h3>
+						<p class="date">2016 - 2020</p>
+						<p>Advanced General Education</p>
+						<ul>
+							<li>Mathematics & Natural Sciences as Focus</li>
+							<li>First Programming Experiences</li>
+							<li>Technical Understanding</li>
+						</ul>
+					</div>
+
+					<div class="timeline-item">
+						<h3>Markt Elementary School</h3>
+						<p class="date">2012 - 2016</p>
+						<p>Basic Education</p>
+						<ul>
+							<li>Fundamentals in All Subjects</li>
+							<li>First Computer Experiences</li>
+							<li>Teamwork & Social Skills</li>
+						</ul>
+					</div>
+
+					<div class="timeline-item">
+						<h3>Pre Elementary School</h3>
+						<p class="date">2011 - 2012</p>
+						<p>Pre-Basic Education</p>
+						<ul>
+							<li>Fundamentals in Writing, Reading and Basic Knowledge</li>
+							<li>Teamwork & Social Skills</li>
+						</ul>
+					</div>
+				</div>
+			</section>
+
+			<section>
+				<h2 class="section-title">Work Experience</h2>
+				<div class="content">
+					<div class="timeline-item">
+						<h3>AKSU Shisha Bar, St. Johann</h3>
+						<p class="date">June 2025 - Present</p>
+						<p>Shisha Bar Waiter</p>
+						<ul>
+							<li>Customer Service & Support</li>
+							<li>Shisha Preparation & Service</li>
+							<li>Teamwork in Shift Operation</li>
+    					</ul>
+					</div>
+
+					<div class="timeline-item">
+						<h3>SPASOS Restaurant</h3>
+						<p class="date">July 2024</p>
+						<p>Cook & Waiter</p>
+						<ul>
+							<li>Food Preparation & Service</li>
+							<li>Kitchen Organization</li>
+							<li>Guest Support</li>
+						</ul>
+					</div>
+
+					<div class="timeline-item">
+						<h3>LIEBHERR Workshop</h3>
+						<p class="date">July 2023</p>
+						<p>Workshop Employee</p>
+						<ul>
+							<li>Technical Tasks</li>
+							<li>Machine Maintenance</li>
+							<li>Craftsmanship Activities</li>
+						</ul>
+					</div>
+
+					<div class="timeline-item">
+						<h3>AMARI IT Department</h3>
+						<p class="date">July-August 2022</p>
+						<p>IT Assistant</p>
+						<ul>
+							<li>Technical Support</li>
+							<li>Computer Maintenance</li>
+							<li>IT Administration</li>
+						</ul>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<ContactCTA />
+	</div>
+</BaseLayout>
+
+<style>
+	.cv {
+		display: flex;
+		flex-direction: column;
+		gap: 3.5rem;
+	}
+
+	section {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		color: var(--gray-200);
+	}
+
+	.section-title {
+		grid-column-start: 1;
+		font-size: var(--text-xl);
+		color: var(--gray-0);
+	}
+
+	.content {
+		grid-column: 2 / 4;
+	}
+
+	.timeline-item {
+		background: var(--gray-999_40);
+		padding: 1.5rem;
+		border-radius: 0.75rem;
+		margin-bottom: 1.5rem;
+		border-left: 3px solid var(--accent-regular);
+		border: 1px solid var(--gray-800);
+	}
+
+	.timeline-item h3 {
+		margin: 0 0 0.5rem 0;
+		color: var(--gray-0);
+		font-size: var(--text-lg);
+	}
+
+	.timeline-item .date {
+		color: var(--gray-400);
+		font-style: italic;
+		margin: 0.25rem 0;
+		font-size: var(--text-sm);
+	}
+
+	.timeline-item ul {
+		margin: 0.5rem 0 0 0;
+		padding-left: 1.5rem;
+	}
+
+	.timeline-item li {
+		margin-bottom: 0.25rem;
+		color: var(--gray-400);
+	}
+
+	.skills-grid {
+		display: grid;
+		gap: 2rem;
+	}
+
+	.skill-category h4 {
+		margin-bottom: 0.75rem;
+		color: var(--gray-0);
+		font-size: var(--text-md);
+	}
+
+	.skill-tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+
+	.skill-tags span {
+		background: var(--accent-regular);
+		color: white;
+		padding: 0.4rem 0.8rem;
+		border-radius: 20px;
+		font-size: var(--text-sm);
+		font-weight: 500;
+	}
+
+	.interests {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1rem;
+	}
+
+	.interests span {
+		background: var(--gray-999_40);
+		padding: 0.5rem 1rem;
+		border-radius: 8px;
+		border: 1px solid var(--gray-800);
+		color: var(--gray-400);
+	}
+
+	.content :global(a) {
+		text-decoration: 1px solid underline transparent;
+		text-underline-offset: 0.25em;
+		transition: text-decoration-color var(--theme-transition);
+	}
+
+	.content :global(a:hover),
+	.content :global(a:focus) {
+		text-decoration-color: currentColor;
+	}
+
+	@media (min-width: 50em) {
+		.cv {
+			display: grid;
+			grid-template-columns: 1fr 60% 1fr;
+		}
+
+		.cv > :global(:first-child) {
+			grid-column-start: 2;
+		}
+
+		section {
+			display: contents;
+			font-size: var(--text-lg);
+		}
+
+		.skills-grid {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+</style>

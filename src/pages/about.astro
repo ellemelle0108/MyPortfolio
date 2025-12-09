@@ -4,54 +4,78 @@ import Hero from '../components/Hero.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="About | Jeanine White" description="About Jeanine White Lorem Ipsum">
+<BaseLayout title="About | Ernest Redzic" description="About Ernest Redzic">
 	<div class="stack gap-20">
 		<main class="wrapper about">
 			<Hero
 				title="About"
-				tagline="Thanks for stopping by. Read below to learn more about myself and my background."
+				tagline="Thanks for stopping by!"
 			>
-				<img
-					width="1553"
-					height="873"
-					src="/assets/at-work.jpg"
-					alt="Jeanine White at work with a colleague"
-				/>
 			</Hero>
 
 			<section>
 				<h2 class="section-title">Background</h2>
 				<div class="content">
 					<p>
-						Lorem ipsum dolor sit amet, <a href="https://astro.build/">Astro</a> makes people happy.
-						Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Proin nibh nisl condimentum
-						id venenatis a condimentum vitae. Dapibus ultrices in iaculis nunc. Arcu odio ut sem nulla
-						pharetra diam sit amet. Diam quis enim lobortis scelerisque fermentum dui faucibus in ornare.
-					</p>
-					<p>
-						Arcu dui vivamus arcu felis bibendum ut tristique et egestas. Eget gravida cum sociis
-						natoque penatibus. Cras fermentum odio eu feugiat pretium nibh. Proin nibh nisl
-						condimentum id venenatis. Porta nibh venenatis cras sed felis eget velit. Id diam vel
-						quam elementum pulvinar etiam non.
-					</p>
-					<p>
-						Ultrices tincidunt arcu non sodales neque sodales ut. Sed enim ut sem viverra aliquet
-						eget sit amet. Lacus luctus accumsan tortor posuere ac ut consequat semper viverra.
-						Viverra accumsan in nisl nisi scelerisque eu ultrices. In massa tempor nec feugiat nisl
-						pretium fusce.
+						As a 20-year-old HTL student, I code during the day and mix shishas at night in St. Johann. 
+						In between, I game or dream about motorsports. My life motto: In motorsports and in life, 
+						why cut corners when you can go full throttle? As long as the tires are smoking and the spectators are grinning! 🏎️💨
 					</p>
 				</div>
 			</section>
+			
 			<section>
 				<h2 class="section-title">Education</h2>
 				<div class="content">
-					<p>Corporis voluptates tenetur laudantium.</p>
+					<p>HTL St. Johann im Pongau
+					   <br>Field: Computer Science (Software Engineering)
+					   <br>Specialty: Eating speculoos or gingerbread, killing time, and occasionally programming 🍫⏰💻</p>
 				</div>
 			</section>
+			
 			<section>
 				<h2 class="section-title">Skills</h2>
 				<div class="content">
-					<p>officia unde omnis</p>
+					<div class="skills-grid">
+						<div class="skill-category">
+							<h4>Programming/Design</h4>
+							<div class="skill-tags">
+								<span>C</span>
+								<span>C#</span>
+								<span>Java</span>
+								<span>Python</span>
+								<span>JavaScript</span>
+								<span>HTML/CSS</span>
+								<span>Angular</span>
+								<span>React</span>
+								<span>MongoDB</span>
+								<span>Figma</span>
+								<span>Video/Photo</span>
+							</div>
+						</div>
+						<div class="skill-category">
+							<h4>Soft Skills</h4>
+							<div class="skill-tags">
+								<span>Teamwork</span>
+								<span>Problem Solving</span>
+								<span>Customer Orientation</span>
+								<span>Flexibility</span>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section>
+				<h2 class="section-title">Interests</h2>
+				<div class="content">
+					<div class="interests">
+						<span>Motorsport 🏎️</span>
+						<span>Gaming 🎮</span>
+						<span>Programming 💻</span>
+						<span>Technology 🔧</span>
+						<span>Shisha Culture 💨</span>
+					</div>
 				</div>
 			</section>
 		</main>
@@ -67,12 +91,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 		gap: 3.5rem;
 	}
 
-	img {
-		margin-top: 1.5rem;
-		border-radius: 1.5rem;
-		box-shadow: var(--shadow-md);
-	}
-
 	section {
 		display: flex;
 		flex-direction: column;
@@ -81,26 +99,64 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 	}
 
 	.section-title {
-		grid-column-start: 1;
 		font-size: var(--text-xl);
 		color: var(--gray-0);
+		margin-bottom: 1rem;
 	}
 
 	.content {
-		grid-column: 2 / 4;
+		width: 100%;
 	}
 
-	.content :global(a) {
-		text-decoration: 1px solid underline transparent;
-		text-underline-offset: 0.25em;
-		transition: text-decoration-color var(--theme-transition);
+	/* SKILLS DESIGN - Mobile first */
+	.skills-grid {
+		display: grid;
+		gap: 1.5rem;
 	}
 
-	.content :global(a:hover),
-	.content :global(a:focus) {
-		text-decoration-color: currentColor;
+	.skill-category {
+		background: var(--gray-999_40);
+		padding: 1.5rem;
+		border-radius: 0.75rem;
+		border: 1px solid var(--gray-800);
 	}
 
+	.skill-category h4 {
+		margin-bottom: 1rem;
+		color: var(--gray-0);
+		font-size: var(--text-md);
+	}
+
+	.skill-tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+
+	.skill-tags span {
+		background: var(--accent-regular);
+		color: white;
+		padding: 0.4rem 0.8rem;
+		border-radius: 20px;
+		font-size: var(--text-sm);
+		font-weight: 500;
+	}
+
+	.interests {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+	}
+
+	.interests span {
+		background: var(--gray-999_40);
+		padding: 0.5rem 1rem;
+		border-radius: 8px;
+		border: 1px solid var(--gray-800);
+		color: var(--gray-400);
+	}
+
+	/* FROM 50em (Tablet) */
 	@media (min-width: 50em) {
 		.about {
 			display: grid;
@@ -114,6 +170,28 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 		section {
 			display: contents;
 			font-size: var(--text-lg);
+		}
+
+		.section-title {
+			grid-column-start: 1;
+			margin-bottom: 0;
+		}
+
+		.content {
+			grid-column: 2 / 4;
+		}
+
+		/* Skills Grid for Desktop */
+		.skills-grid {
+			grid-template-columns: 2fr 1fr;
+			gap: 2rem;
+		}
+	}
+
+	/* FROM 70em (Large Screens) */
+	@media (min-width: 70em) {
+		.skills-grid {
+			grid-template-columns: 3fr 2fr;
 		}
 	}
 </style>

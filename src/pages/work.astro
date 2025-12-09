@@ -1,37 +1,411 @@
 ---
-import { getCollection } from 'astro:content';
 import ContactCTA from '../components/ContactCTA.astro';
-import Grid from '../components/Grid.astro';
 import Hero from '../components/Hero.astro';
-import PortfolioPreview from '../components/PortfolioPreview.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-
-const projects = (await getCollection('work')).sort(
-	(a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf(),
-);
 ---
 
 <BaseLayout
-	title="My Work | Jeanine White"
-	description="Learn about Jeanine White's most recent projects"
+	title="My Work | Ernest Redzic"
+	description="Explore my projects and certifications"
 >
 	<div class="stack gap-20">
-		<main class="wrapper stack gap-8">
+		<main class="wrapper work">
 			<Hero
 				title="My Work"
-				tagline="See my most recent projects below to get an idea of my past experience."
+				tagline="Projects I've built and certifications I've earned"
 				align="start"
 			/>
-			<Grid variant="offset">
-				{
-					projects.map((project) => (
-						<li>
-							<PortfolioPreview project={project} />
-						</li>
-					))
-				}
-			</Grid>
+
+			<!-- Projects Section -->
+			<section class="projects-section">
+				<h2 class="section-title">Projects</h2>
+				<div class="content">
+					<div class="projects-grid">
+						<!-- Project 1 -->
+						<article class="project-card">
+							<div class="project-image">
+								<img src="/assets/projects/project1.jpg" alt="Portfolio Website Preview" />
+							</div>
+							<div class="project-content">
+								<h3>Portfolio Website</h3>
+								<p>A modern personal portfolio built with Astro, showcasing my skills and projects.</p>
+								<div class="project-tech">
+									<span>Astro</span>
+									<span>JavaScript</span>
+									<span>HTML/CSS</span>
+								</div>
+								<a href="https://github.com/your-username/portfolio" class="project-link" target="_blank">
+									View on GitHub →
+								</a>
+							</div>
+						</article>
+
+						<!-- Project 2 -->
+						<article class="project-card">
+							<div class="project-image">
+								<img src="/assets/projects/project2.jpg" alt="E-commerce App Preview" />
+							</div>
+							<div class="project-content">
+								<h3>E-commerce Demo</h3>
+								<p>A full-stack e-commerce application with cart functionality and user authentication.</p>
+								<div class="project-tech">
+									<span>React</span>
+									<span>Node.js</span>
+									<span>MongoDB</span>
+								</div>
+								<a href="https://github.com/your-username/ecommerce" class="project-link" target="_blank">
+									View on GitHub →
+								</a>
+							</div>
+						</article>
+
+						<!-- Project 3 -->
+						<article class="project-card">
+							<div class="project-image">
+								<img src="/assets/projects/project3.jpg" alt="Game Screenshot" />
+							</div>
+							<div class="project-content">
+								<h3>Python Game</h3>
+								<p>A 2D game developed with PyGame featuring custom graphics and gameplay mechanics.</p>
+								<div class="project-tech">
+									<span>Python</span>
+									<span>PyGame</span>
+									<span>OOP</span>
+								</div>
+								<a href="https://github.com/your-username/python-game" class="project-link" target="_blank">
+									View on GitHub →
+								</a>
+							</div>
+						</article>
+
+						<!-- Project 4 -->
+						<article class="project-card">
+							<div class="project-image">
+								<img src="/assets/projects/project4.jpg" alt="Mobile App UI" />
+							</div>
+							<div class="project-content">
+								<h3>Fitness App UI</h3>
+								<p>A mobile app UI design for a fitness tracking application with workout plans.</p>
+								<div class="project-tech">
+									<span>Figma</span>
+									<span>UI/UX</span>
+									<span>Prototyping</span>
+								</div>
+								<a href="https://github.com/your-username/fitness-ui" class="project-link" target="_blank">
+									View on GitHub →
+								</a>
+							</div>
+						</article>
+					</div>
+				</div>
+			</section>
+
+			<!-- Certifications Section -->
+			<section class="certifications-section">
+				<h2 class="section-title">Certifications</h2>
+				<div class="content">
+					<div class="certifications-grid">
+						<!-- Cert 1 -->
+						<article class="cert-card">
+							<div class="cert-icon">
+								📜
+							</div>
+							<div class="cert-content">
+								<h3>HTL Certificate</h3>
+								<p>Software Engineering Specialization</p>
+								<p class="cert-date">Expected: 2026</p>
+								<a href="https://dein-link-zum-htl-zertifikat.at" class="cert-link" target="_blank">
+									N/A
+								</a>
+							</div>
+						</article>
+
+						<!-- Cert 2 -->
+						<article class="cert-card">
+							<div class="cert-icon">
+								🎓
+							</div>
+							<div class="cert-content">
+								<h3>Introduction to Cybersecurity</h3>
+								<p>Fundamentals of Cybersecurity</p>
+								<p class="cert-date">2024</p>
+								<a href="https://www.credly.com/badges/d82d69cd-f69b-4b78-94e4-c629f8276e8e" class="cert-link" target="_blank">
+									View Certificate
+								</a>
+							</div>
+						</article>
+
+						<!-- Cert 3 -->
+						<article class="cert-card">
+							<div class="cert-icon">
+								🐍
+							</div>
+							<div class="cert-content">
+								<h3>Internet of Things</h3>
+								<p>IoT Fundamentals & Applications</p>
+								<p class="cert-date">2025</p>
+								<a href="https://www.credly.com/badges/e078de7e-0524-4cfc-979a-61964b50c231" class="cert-link" target="_blank">
+									View Certificate
+								</a>
+							</div>
+						</article>
+
+						<!-- Leerer Platzhalter -->
+						<article class="cert-card placeholder">
+							<div class="cert-icon">
+								➕
+							</div>
+							<div class="cert-content">
+								<h3>Your Next Achievement</h3>
+								<p>Add your next certification here</p>
+								<a href="#" class="cert-link disabled" onclick="return false;">
+									Coming Soon
+								</a>
+							</div>
+						</article>
+					</div>
+				</div>
+			</section>
 		</main>
+
 		<ContactCTA />
 	</div>
 </BaseLayout>
+
+<style>
+	.work {
+		display: flex;
+		flex-direction: column;
+		gap: 3.5rem;
+	}
+
+	section {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		color: var(--gray-200);
+	}
+
+	.section-title {
+		font-size: var(--text-xl);
+		color: var(--gray-0);
+		margin-bottom: 1rem;
+	}
+
+	.content {
+		width: 100%;
+	}
+
+	/* Projects Grid */
+	.projects-grid {
+		display: grid;
+		gap: 2rem;
+	}
+
+	.project-card {
+		background: var(--gray-999_40);
+		border-radius: 1rem;
+		border: 1px solid var(--gray-800);
+		overflow: hidden;
+		transition: transform 0.3s ease, border-color 0.3s ease;
+	}
+
+	.project-card:hover {
+		transform: translateY(-5px);
+		border-color: var(--accent-regular);
+	}
+
+	.project-image {
+		height: 200px;
+		overflow: hidden;
+	}
+
+	.project-image img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: transform 0.5s ease;
+	}
+
+	.project-card:hover .project-image img {
+		transform: scale(1.05);
+	}
+
+	.project-content {
+		padding: 1.5rem;
+	}
+
+	.project-content h3 {
+		margin: 0 0 0.75rem 0;
+		color: var(--gray-0);
+		font-size: var(--text-lg);
+	}
+
+	.project-content p {
+		color: var(--gray-400);
+		margin-bottom: 1rem;
+		line-height: 1.5;
+	}
+
+	.project-tech {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin-bottom: 1rem;
+	}
+
+	.project-tech span {
+		background: var(--gray-800);
+		color: var(--gray-300);
+		padding: 0.25rem 0.75rem;
+		border-radius: 15px;
+		font-size: var(--text-sm);
+	}
+
+	.project-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		color: var(--accent-regular);
+		text-decoration: none;
+		font-weight: 500;
+		font-size: var(--text-sm);
+		transition: color 0.3s ease;
+	}
+
+	.project-link:hover {
+		color: var(--accent-bold);
+	}
+
+	/* Certifications Grid */
+	.certifications-grid {
+		display: grid;
+		gap: 1.5rem;
+	}
+
+	.cert-card {
+		background: var(--gray-999_40);
+		border-radius: 0.75rem;
+		border: 1px solid var(--gray-800);
+		padding: 1.5rem;
+		display: flex;
+		align-items: flex-start;
+		gap: 1rem;
+		transition: border-color 0.3s ease;
+	}
+
+	.cert-card:hover {
+		border-color: var(--accent-regular);
+	}
+
+	.cert-icon {
+		font-size: 2rem;
+		flex-shrink: 0;
+	}
+
+	.cert-content h3 {
+		margin: 0 0 0.25rem 0;
+		color: var(--gray-0);
+		font-size: var(--text-md);
+	}
+
+	.cert-content p {
+		color: var(--gray-400);
+		margin: 0;
+		font-size: var(--text-sm);
+	}
+
+	.cert-date {
+		color: var(--gray-500) !important;
+		font-style: italic;
+		margin-top: 0.25rem !important;
+		margin-bottom: 0.75rem !important;
+	}
+
+	/* Certificate Links */
+	.cert-link {
+		display: inline-block;
+		color: var(--accent-regular);
+		text-decoration: none;
+		font-size: var(--text-sm);
+		font-weight: 500;
+		border: 1px solid var(--accent-regular);
+		padding: 0.3rem 0.8rem;
+		border-radius: 4px;
+		transition: all 0.3s ease;
+	}
+
+	.cert-link:hover {
+		background: var(--accent-regular);
+		color: white;
+	}
+
+	.cert-link.disabled {
+		color: var(--gray-500);
+		border-color: var(--gray-600);
+		cursor: not-allowed;
+		opacity: 0.7;
+	}
+
+	.cert-link.disabled:hover {
+		background: transparent;
+		color: var(--gray-500);
+	}
+
+	/* Placeholder Card */
+	.cert-card.placeholder {
+		opacity: 0.7;
+		border-style: dashed;
+	}
+
+	.cert-card.placeholder:hover {
+		opacity: 1;
+		border-style: solid;
+	}
+
+	/* Responsive Design */
+	@media (min-width: 50em) {
+		.work {
+			display: grid;
+			grid-template-columns: 1fr 60% 1fr;
+		}
+
+		.work > :global(:first-child) {
+			grid-column-start: 2;
+		}
+
+		section {
+			display: contents;
+			font-size: var(--text-lg);
+		}
+
+		.section-title {
+			grid-column-start: 1;
+			margin-bottom: 0;
+		}
+
+		.content {
+			grid-column: 2 / 4;
+		}
+
+		/* Desktop Grids */
+		.projects-grid {
+			grid-template-columns: repeat(2, 1fr);
+			gap: 2rem;
+		}
+
+		.certifications-grid {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+
+	@media (min-width: 70em) {
+		.projects-grid {
+			grid-template-columns: repeat(3, 1fr);
+		}
+
+		.certifications-grid {
+			grid-template-columns: repeat(4, 1fr);
+		}
+	}
+</style>
